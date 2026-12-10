@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="menu_quality_root" model="ir.ui.menu">
+            <field name="name">Quality Management</field>
+            <field name="sequence">31</field>
+            <field name="web_icon">plm_quality,static/description/icon.png</field>
+        </record>
+
+        <record id="menu_quality_inspection" model="ir.ui.menu">
+            <field name="name">Inspections</field>
+            <field name="parent_id" ref="menu_quality_root"/>
+            <field name="action" ref="quality_inspection_action"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="menu_quality_template" model="ir.ui.menu">
+            <field name="name">Check Item Templates</field>
+            <field name="parent_id" ref="menu_quality_root"/>
+            <field name="action" ref="quality_template_action"/>
+            <field name="sequence">20</field>
+        </record>
+    </data>
+</odoo>

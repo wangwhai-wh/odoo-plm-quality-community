@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_insp_user,Inspection User,quality.inspection,group_plm_quality_user,cru,
+access_insp_manager,Inspection Manager,quality.inspection,group_plm_quality_manager,crud,
+access_insp_line_user,Inspection Line User,quality.inspection.line,group_plm_quality_user,cru,
+access_insp_line_manager,Inspection Line Manager,quality.inspection.line,group_plm_quality_manager,crud,
+access_tpl_user,Check Template User,quality.check.template,group_plm_quality_user,r,
+access_tpl_manager,Check Template Manager,quality.check.template,group_plm_quality_manager,crud,
+insp_comp_rule,Inspection multi-company,quality.inspection,,crud,"[('company_id', 'in', company_ids)]"
+tpl_comp_rule,Template multi-company,quality.check.template,,crud,"[('company_id', 'in', company_ids)]"

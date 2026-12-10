@@ -1,0 +1,729 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* plm_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 11:46+0000\n"
+"PO-Revision-Date: 2026-12-07 11:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: plm_quality
+#: model:ir.module.module,description:base.module_plm_quality
+msgid ""
+"\n"
+"PLM Quality 质量管理模块\n"
+"========================\n"
+"1. 来料检验(IQC)：对接采购订单/供应商，到货后检验来料物料；\n"
+"2. 过程检验(IPQC)：对接制造订单(MO)，生产过程关键工序检验；\n"
+"3. 成品检验(FQC)：成品入库/出库前最终质量判定；\n"
+"4. 检验项模板复用，明细行记录实测值与单项判定；\n"
+"5. 不合格处置：返工通知、退货供应商、让步接收（记录审批人与原因）。\n"
+"\n"
+"链路：采购到货 -> IQC -> 生产过程 -> IPQC -> 成品 -> FQC -> 入库/交付\n"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__criterion
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__criterion
+msgid "Acceptance Criterion"
+msgstr "检验标准"
+
+#. module: plm_quality
+#: model:ir.module.category,description:plm_quality.module_category_plm_quality
+msgid ""
+"Access rights for incoming, process and finished product inspections and "
+"non-conformance disposition."
+msgstr "来料、过程、成品检验及不合格处置的访问权限。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__active
+msgid "Active"
+msgstr "启用"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_plans_ids
+msgid "Activity Plans"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Additional notes..."
+msgstr "补充备注…"
+
+#. module: plm_quality
+#: model:res.groups,name:plm_quality.group_plm_quality_manager
+msgid "Administrator"
+msgstr "管理员"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__inspection_type
+msgid "Applicable Stage"
+msgstr "适用环节"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Back to Draft"
+msgstr "退回草稿"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__cancel
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__name
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__name
+msgid "Check Item"
+msgstr "检验项"
+
+#. module: plm_quality
+#: model:ir.actions.act_window,name:plm_quality.quality_template_action
+#: model:ir.ui.menu,name:plm_quality.menu_quality_template
+msgid "Check Item Templates"
+msgstr "检验项模板"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__line_ids
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Check Lines"
+msgstr "检验明细"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__company_id
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "Concession"
+msgstr "让步接收"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__disposition__concession
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Concession Acceptance"
+msgstr "让步接收"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__concession
+msgid "Concession Accepted"
+msgstr "让步接收"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__concession_approver_id
+msgid "Concession Approver"
+msgstr "让步审批人"
+
+#. module: plm_quality
+#: model_terms:ir.actions.act_window,help:plm_quality.quality_inspection_action
+msgid ""
+"Create an incoming (IQC), process (IPQC) or finished (FQC) inspection. Add "
+"check lines, record measured values and the verdict; handle non-conformance "
+"by rework, return to supplier or concession."
+msgstr "新建来料(IQC)、过程(IPQC)或成品(FQC)检验单，添加检验项、记录实测值与判定结论；不合格可返工、退货供应商或让步接收。"
+
+#. module: plm_quality
+#: model:res.groups,comment:plm_quality.group_plm_quality_user
+msgid "Create and record inspections and check lines."
+msgstr "创建并登记检验单与检验明细。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__create_uid
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__create_uid
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__create_date
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__create_date
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__display_name
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__display_name
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__disposition
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Disposition"
+msgstr "处置方式"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__disposition_note
+msgid "Disposition Note"
+msgstr "处置说明"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__draft
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "Draft"
+msgstr "草稿"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "FQC"
+msgstr "成品(FQC)"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection_line__result__fail
+msgid "Fail"
+msgstr "不合格"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__failed
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "Failed"
+msgstr "不合格"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__line_fail_count
+msgid "Failed Items"
+msgstr "不合格项数"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_list
+msgid "Fails"
+msgstr "不合格项"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__fail_reason
+msgid "Failure Reason"
+msgstr "不合格原因"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_check_template__inspection_type__finished
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__inspection_type__finished
+msgid "Finished (FQC)"
+msgstr "成品检验(FQC)"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__template_id
+msgid "From Template"
+msgstr "来自模板"
+
+#. module: plm_quality
+#: model:res.groups,comment:plm_quality.group_plm_quality_manager
+msgid "Full access, approve concession and manage dispositions."
+msgstr "全部权限，审批让步接收并管理处置。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__id
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__id
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__id
+msgid "ID"
+msgstr ""
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "IPQC"
+msgstr "过程(IPQC)"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "IQC"
+msgstr "来料(IQC)"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__message_has_error
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__in_progress
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "In Progress"
+msgstr "检验中"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_check_template__inspection_type__incoming
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__inspection_type__incoming
+msgid "Incoming (IQC)"
+msgstr "来料检验(IQC)"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__qty
+msgid "Inspected Quantity"
+msgstr "受检数量"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__inspection_id
+msgid "Inspection"
+msgstr "检验单"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Inspection %s accepted by concession."
+msgstr "检验单 %s 已让步接收。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Inspection %s failed."
+msgstr "检验单 %s 不合格。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Inspection %s passed."
+msgstr "检验单 %s 合格。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Inspection %s started."
+msgstr "检验单 %s 已开始检验。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__date_inspection
+msgid "Inspection Date"
+msgstr "检验日期"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__inspection_type
+msgid "Inspection Stage"
+msgstr "检验环节"
+
+#. module: plm_quality
+#: model:ir.ui.menu,name:plm_quality.menu_quality_inspection
+msgid "Inspections"
+msgstr "检验单"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__inspector_id
+msgid "Inspector"
+msgstr "检验员"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__write_uid
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__write_uid
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__write_date
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__write_date
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__location_id
+msgid "Location"
+msgstr "库位"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__production_id
+msgid "Manufacturing Order"
+msgstr "制造订单"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Mark Failed"
+msgstr "判不合格"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Mark Passed"
+msgstr "判合格"
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__measured_value
+msgid "Measured Value"
+msgstr "实测值"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection_line__result__na
+msgid "N/A"
+msgstr "不适用"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: plm_quality
+#: model:res.groups.privilege,placeholder:plm_quality.res_groups_privilege_plm_quality
+msgid "No"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__disposition__none
+msgid "No Action"
+msgstr "无处置"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__note
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Notes"
+msgstr "备注"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.module.category,name:plm_quality.module_category_plm_quality
+#: model:res.groups.privilege,name:plm_quality.res_groups_privilege_plm_quality
+msgid "PLM Quality"
+msgstr "PLM 质量管理"
+
+#. module: plm_quality
+#: model:ir.module.module,shortdesc:base.module_plm_quality
+msgid "PLM Quality - Inspection (IQC/IPQC/FQC)"
+msgstr "PLM 质量管理：检验（IQC/IPQC/FQC）"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection_line__result__pass
+msgid "Pass"
+msgstr "合格"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__state__passed
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "Passed"
+msgstr "合格"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__line_pass_count
+msgid "Passed Items"
+msgstr "合格项数"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Please add at least one check line before starting the inspection."
+msgstr "开始检验前请至少添加一行检验项。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Please add at least one check line."
+msgstr "请至少添加一行检验项。"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_check_template__inspection_type__process
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__inspection_type__process
+msgid "Process (IPQC)"
+msgstr "过程检验(IPQC)"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__product_id
+msgid "Product"
+msgstr "产品"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__purchase_id
+msgid "Purchase Order"
+msgstr "采购订单"
+
+#. module: plm_quality
+#: model:ir.model,name:plm_quality.model_quality_check_template
+msgid "Quality Check Template"
+msgstr "检验项模板"
+
+#. module: plm_quality
+#: model:ir.model,name:plm_quality.model_quality_inspection
+msgid "Quality Inspection"
+msgstr "检验单"
+
+#. module: plm_quality
+#: model:ir.model,name:plm_quality.model_quality_inspection_line
+msgid "Quality Inspection Line"
+msgstr "检验单明细行"
+
+#. module: plm_quality
+#: model:ir.actions.act_window,name:plm_quality.quality_inspection_action
+msgid "Quality Inspections"
+msgstr "检验单"
+
+#. module: plm_quality
+#: model:ir.ui.menu,name:plm_quality.menu_quality_root
+msgid "Quality Management"
+msgstr "质量管理"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__name
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_list
+msgid "Reference"
+msgstr "编号"
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__origin
+msgid "Reference of the source MO / PO / plan document."
+msgstr "来源制造订单/采购订单/计划单据编号。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__remark
+msgid "Remark"
+msgstr "备注"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__result
+msgid "Result"
+msgstr "判定结果"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__disposition__return
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Return to Supplier"
+msgstr "退货供应商"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Return to supplier requested for inspection %s."
+msgstr "已为检验单 %s 发起供应商退货。"
+
+#. module: plm_quality
+#: model:ir.model.fields.selection,name:plm_quality.selection__quality_inspection__disposition__rework
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Rework Notice"
+msgstr "返工通知"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Rework notice issued for inspection %s."
+msgstr "已向检验单 %s 发出返工通知。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__sequence
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__sequence
+msgid "Sequence"
+msgstr "序号"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__origin
+msgid "Source Document"
+msgstr "来源单据"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_list
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_template_list
+msgid "Stage"
+msgstr "环节"
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Start Inspection"
+msgstr "开始检验"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__state
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_search
+msgid "State"
+msgstr "状态"
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__partner_id
+msgid "Supplier"
+msgstr "供应商"
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__partner_id
+msgid "Supplier for incoming inspection (IQC)."
+msgstr "来料检验(IQC)所用供应商。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__target_value
+msgid "Target Value"
+msgstr "标准值"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid ""
+"There are failed check lines; mark the inspection as failed instead of "
+"passed."
+msgstr "存在不合格检验项，请将检验单判为不合格，不能判合格。"
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__tolerance
+msgid "Tolerance"
+msgstr "公差"
+
+#. module: plm_quality
+#: model:ir.model.fields,help:plm_quality.field_quality_inspection__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: plm_quality
+#: model:ir.model.fields,field_description:plm_quality.field_quality_check_template__uom_id
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection__uom_id
+#: model:ir.model.fields,field_description:plm_quality.field_quality_inspection_line__uom_id
+msgid "Unit"
+msgstr "单位"
+
+#. module: plm_quality
+#: model:res.groups,name:plm_quality.group_plm_quality_user
+msgid "User"
+msgstr "用户"
+
+#. module: plm_quality
+#: model:ir.module.module,summary:base.module_plm_quality
+msgid "全链路质量管理：来料/过程/成品检验，不合格返工、退货供应商与让步接收"
+msgstr ""

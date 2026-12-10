@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Action -->
+        <record id="quality_inspection_action" model="ir.actions.act_window">
+            <field name="name">Quality Inspections</field>
+            <field name="res_model">quality.inspection</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent">Create an incoming (IQC), process (IPQC) or finished (FQC) inspection. Add check lines, record measured values and the verdict; handle non-conformance by rework, return to supplier or concession.</p>
+            </field>
+        </record>
+
+        <!-- List -->
+        <record id="quality_inspection_list" model="ir.ui.view">
+            <field name="name">quality.inspection.list</field>
+            <field name="model">quality.inspection</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="Reference"/>
+                    <field name="inspection_type" string="Stage"/>
+                    <field name="product_id"/>
+                    <field name="partner_id" optional="hidden"/>
+                    <field name="inspector_id"/>
+                    <field name="date_inspection"/>
+                    <field name="line_fail_count" string="Fails" optional="hidden"/>
+                    <field name="state" widget="badge"/>
+                    <field name="disposition" widget="badge" optional="hidden"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form -->
+        <record id="quality_inspection_form" model="ir.ui.view">
+            <field name="name">quality.inspection.form</field>
+            <field name="model">quality.inspection</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,passed,failed,concession"/>
+                        <button name="action_start" type="object" string="Start Inspection"
+                                class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_pass" type="object" string="Mark Passed"
+                                class="btn-primary" invisible="state != 'in_progress'"/>
+                        <button name="action_fail" type="object" string="Mark Failed"
+                                invisible="state != 'in_progress'"/>
+                        <button name="action_rework" type="object" string="Rework Notice"
+                                invisible="state != 'failed'"/>
+                        <button name="action_return_supplier" type="object" string="Return to Supplier"
+                                invisible="state != 'failed' or inspection_type != 'incoming'"/>
+                        <button name="action_concession" type="object" string="Concession Acceptance"
+                                groups="plm_quality.group_plm_quality_manager" invisible="state != 'failed'"/>
+                        <button name="action_draft" type="object" string="Back to Draft"
+                                invisible="state not in ('failed', 'cancel', 'in_progress')"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+                                invisible="state in ('cancel', 'passed', 'concession')"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <field name="name" readonly="1"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="inspection_type" required="1"/>
+                                <field name="product_id" required="1"/>
+                                <field name="qty"/>
+                                <field name="uom_id"/>
+                                <field name="partner_id" invisible="inspection_type != 'incoming'"/>
+                            </group>
+                            <group>
+                                <field name="production_id" invisible="inspection_type == 'incoming'"/>
+                                <field name="purchase_id" invisible="inspection_type != 'incoming'"/>
+                                <field name="origin"/>
+                                <field name="location_id"/>
+                                <field name="inspector_id"/>
+                                <field name="date_inspection"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+
+                        <group string="Non-conformance">
+                            <field name="fail_reason"
+                                   placeholder="判为不合格之前必须填写：不合格现象与判定依据"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Check Lines">
+                                <field name="line_ids" required="1">
+                                    <list editable="bottom">
+                                        <field name="template_id" optional="hidden"/>
+                                        <field name="name"/>
+                                        <field name="criterion" optional="hidden"/>
+                                        <field name="measured_value"/>
+                                        <field name="uom_id" optional="hidden"/>
+                                        <field name="result" widget="badge"/>
+                                        <field name="remark"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Disposition" invisible="disposition == 'none' and state not in ('failed', 'concession')">
+                                <group>
+                                    <group>
+                                        <field name="disposition"/>
+                                        <field name="concession_approver_id" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="disposition_note"
+                                               placeholder="让步接收必须填写：偏差可接受的原因与审批意见"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="note" placeholder="Additional notes..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search -->
+        <record id="quality_inspection_search" model="ir.ui.view">
+            <field name="name">quality.inspection.search</field>
+            <field name="model">quality.inspection</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="partner_id"/>
+                    <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                    <filter name="in_progress" string="In Progress" domain="[('state','=','in_progress')]"/>
+                    <filter name="passed" string="Passed" domain="[('state','=','passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state','=','failed')]"/>
+                    <filter name="concession" string="Concession" domain="[('state','=','concession')]"/>
+                    <filter name="type_incoming" string="IQC" domain="[('inspection_type','=','incoming')]"/>
+                    <filter name="type_process" string="IPQC" domain="[('inspection_type','=','process')]"/>
+                    <filter name="type_finished" string="FQC" domain="[('inspection_type','=','finished')]"/>
+                    <group>
+                        <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                        <filter name="group_type" string="Stage" context="{'group_by':'inspection_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>
