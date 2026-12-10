@@ -13,7 +13,7 @@ PLM Quality 质量管理模块
 
 链路：采购到货 -> IQC -> 生产过程 -> IPQC -> 成品 -> FQC -> 入库/交付
 """,
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Manufacturing/Quality",
     "author": "Custom",
     "website": "",

@@ -727,3 +727,86 @@ msgstr "用户"
 #: model:ir.module.module,summary:base.module_plm_quality
 msgid "全链路质量管理：来料/过程/成品检验，不合格返工、退货供应商与让步接收"
 msgstr ""
+
+#. module: plm_quality
+#: model_terms:ir.ui.view,arch_db:plm_quality.quality_inspection_form
+msgid "Non-conformance"
+msgstr "不合格记录"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Only a draft inspection can be started."
+msgstr "只有草稿状态的检验单才能开始检验。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Only an inspection in progress can be marked as passed."
+msgstr "只有检验中的单据才能判定为合格。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Please record the result of every check line before judging the inspection."
+msgstr "判定前请填写每一条检验明细的判定结果。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Only an inspection in progress can be marked as failed."
+msgstr "只有检验中的单据才能判定为不合格。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Please fill in the failure reason before marking the inspection as failed."
+msgstr "判定不合格前请填写不合格原因。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "A rework notice can only be issued on a failed inspection."
+msgstr "只有不合格的单据才能下返工通知。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "A supplier return can only be requested on a failed inspection."
+msgstr "只有不合格的单据才能申请退货供应商。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Returning to the supplier only applies to an incoming inspection (IQC)."
+msgstr "退货供应商只适用于来料检验（IQC）。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Concession acceptance is only possible on a failed inspection."
+msgstr "只有不合格的单据才能做让步接收。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Please describe why the deviation can be accepted (Disposition Note) before conceding."
+msgstr "让步接收前请填写可接受的处置说明。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Only a failed, cancelled or in-progress inspection can be reset to draft."
+msgstr "只有不合格、已取消或检验中的单据才能退回草稿。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "A passed or conceded inspection cannot be cancelled."
+msgstr "已合格或已让步接收的单据不能作废。"
+
+#. module: plm_quality
+#. odoo-python
+#: code:addons/plm_quality/models/quality_inspection.py:0
+msgid "Inspection %s failed: %s"
+msgstr "检验单 %s 判定不合格：%s"

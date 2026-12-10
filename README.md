@@ -39,7 +39,13 @@ sudo systemctl start odoo
 
 ## 已知边界
 
-- `Non-conformance` 分组标题与部分报错文案在 zh_CN 下仍为英文，i18n 待补。
+- 中文界面由 `i18n/zh_CN.po` 提供，`Non-conformance` 分组标题与全部报错文案均已汉化。
+
+## 多语言
+
+- 内置 `i18n/zh_CN.po` 与 `i18n/plm_quality.pot`：界面标签、按钮、报错与 chatter 消息均已汉化。
+- 升级后刷新译文：`sudo -u odoo /usr/bin/odoo -c /etc/odoo/odoo.conf -d <db> -u plm_quality --i18n-overwrite --stop-after-init`。
+- 仓库内文档截图取自英文界面，中文环境下同样的按钮与提示显示为中文。
 
 ## 许可
 
